@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths-ignore: ['**.md']
 
+permissions:
+  contents: write
+
 env:
   APP_ID: com.wolfott.rafeeq
   APP_NAME: رفيق المسلم
@@ -29,7 +32,10 @@ jobs:
           npx cap add android
           npx cap sync android
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' $M
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' $M
+          SV=$(node -p "require('../version.json').shell")
+          sed -i -E "s/versionCode [0-9]+/versionCode $SV/; s/versionName \"[^\"]*\"/versionName \"$SV\"/" android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
           cat $M
 
       - name: Build APK (signed with fixed release key)
@@ -56,6 +62,26 @@ jobs:
           name: rafeeq-muslim-apk
           path: rafeeq-muslim.apk
 
+      - name: Publish APK to release shell-N
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          SV=$(node -p "require('./version.json').shell")
+          gh release view "shell-$SV" >/dev/null 2>&1 || gh release create "shell-$SV" --title "التطبيق $SV" --notes "Shell $SV" --latest=false
+          gh release upload "shell-$SV" rafeeq-muslim.apk --clobber
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish OTA web bundle to release web-X
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          WV=$(node -p "require('./version.json').web")
+          mkdir -p b && cp index.html sw.js manifest.json icon-192.png icon-512.png version.json b/
+          (cd b && zip -qr ../web.zip .)
+          gh release view "web-$WV" >/dev/null 2>&1 || gh release create "web-$WV" --title "تحديث $WV" --notes "Web bundle $WV" --latest=false
+          gh release upload "web-$WV" web.zip --clobber
+
   ios:
     runs-on: macos-latest
     steps:
@@ -81,8 +107,10 @@ jobs:
         run: |
           cd shell/ios/App
           if [ -d App.xcworkspace ]; then SRC="-workspace App.xcworkspace"; else SRC="-project App.xcodeproj"; fi
+          SV=$(node -p "require('../../../version.json').shell")
           xcodebuild $SRC -scheme App -configuration Release -sdk iphoneos \
             -derivedDataPath build \
+            MARKETING_VERSION=$SV CURRENT_PROJECT_VERSION=$SV \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
@@ -92,3 +120,11 @@ jobs:
         with:
           name: rafeeq-muslim-ipa
           path: rafeeq-muslim.ipa
+
+      - name: Publish IPA to release shell-N
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          SV=$(node -p "require('./version.json').shell")
+          for i in 1 2 3 4 5 6; do gh release view "shell-$SV" >/dev/null 2>&1 && break; sleep 30; done
+          gh release view "shell-$SV" >/dev/null 2>&1 || gh release create "shell-$SV" --title "التطبيق $SV" --notes "Shell $SV" --latest=false
+          gh release upload "shell-$SV" rafeeq-muslim.ipa --clobber

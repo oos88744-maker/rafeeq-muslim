@@ -1,19 +1,29 @@
 #!/usr/bin/env bash
-# Wraps the web app (index.html + assets) into a Capacitor shell project in ./shell
+# Wraps the web app into a Capacitor shell project in ./shell
 set -euo pipefail
 mkdir -p shell/www
-cp index.html sw.js manifest.json icon-192.png icon-512.png shell/www/
+cp index.html sw.js manifest.json icon-192.png icon-512.png version.json shell/www/
 cd shell
-cat > package.json <<'EOF'
-{ "name": "rafeeq-muslim", "version": "2.1.0", "private": true }
-EOF
+cat > package.json <<'J'
+{ "name": "rafeeq-muslim", "version": "2.0.0", "private": true }
+J
 npm install --no-audit --no-fund \
-  @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/ios@7
-cat > capacitor.config.json <<EOF
+  @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/ios@7 \
+  @capacitor/filesystem@7 @capawesome-team/capacitor-file-opener@7 \
+  @capgo/capacitor-updater@lts-v7
+cat > capacitor.config.json <<J
 {
   "appId": "${APP_ID}",
   "appName": "${APP_NAME}",
   "webDir": "www",
-  "android": { "allowMixedContent": true }
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": "",
+      "appReadyTimeout": 15000
+    }
+  }
 }
-EOF
+J
