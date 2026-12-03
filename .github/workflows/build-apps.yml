@@ -1,0 +1,82 @@
+name: Build APK + IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+env:
+  APP_ID: com.wolfott.rafeeq
+  APP_NAME: رفيق المسلم
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+
+      - name: Prepare Capacitor project
+        run: bash .github/scripts/prepare.sh
+
+      - name: Add Android platform + permissions
+        run: |
+          cd shell
+          npx cap add android
+          npx cap sync android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' $M
+          cat $M
+
+      - name: Build APK
+        run: |
+          cd shell/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../rafeeq-muslim.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rafeeq-muslim-apk
+          path: rafeeq-muslim.apk
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Prepare Capacitor project
+        run: bash .github/scripts/prepare.sh
+
+      - name: Add iOS platform + permissions
+        run: |
+          cd shell
+          npx cap add ios
+          npx cap sync ios
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'لتسميع القرآن والتحقق من الحفظ'" $P
+          /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'للتعرف على التلاوة ومقارنتها بالآيات'" $P
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'لتحديد اتجاه القبلة'" $P
+          /usr/libexec/PlistBuddy -c "Add :NSMotionUsageDescription string 'لبوصلة القبلة'" $P
+
+      - name: Build unsigned IPA
+        run: |
+          cd shell/ios/App
+          if [ -d App.xcworkspace ]; then SRC="-workspace App.xcworkspace"; else SRC="-project App.xcodeproj"; fi
+          xcodebuild $SRC -scheme App -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ../../../rafeeq-muslim.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rafeeq-muslim-ipa
+          path: rafeeq-muslim.ipa
