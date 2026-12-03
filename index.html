@@ -169,7 +169,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.4.2</footer>
+<footer id="ftv">الإصدار 2.4.3</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <nav>
@@ -663,7 +663,7 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.4.2",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.4.3",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}
@@ -683,10 +683,19 @@ else if(NATIVE&&nv&&vcmp(V.shell,nv)>0){bigUpd(V);if(manual)ust("يوجد تحد
 else if(vcmp(V.web,APPV)>0){smallUpd(V);if(manual)ust("يوجد تحديث جديد ⬆")}
 else{ubar(null);if(manual)ust("✅ أنت على آخر إصدار")}})}).catch(function(){if(manual)ust("تعذر التحقق، تأكد من اتصال النت")})}
 function notes(V){return V.notes?"<div class='mut' style='margin:6px 0;color:inherit;opacity:.85'>"+V.notes+"</div>":""}
+function errs(e){return String((e&&(e.message||e.code||e.errorMessage))||e).slice(0,120)}
+function ulog(w,e){try{fetch("https://rafeeq-api.oos88744.workers.dev/e",{method:"POST",body:PLAT+" "+APPV+" "+w+": "+errs(e)})}catch(x){}}
+function otaFiles(V){var FS=PL.Filesystem,WV=PL.WebView;if(!FS||!WV)return Promise.reject(new Error("no Filesystem/WebView"));
+var base="https://rafeeq-muslim.oos88744.workers.dev/",dir="ota/"+V.web,F=["index.html","sw.js","manifest.json","version.json","icon-192.png","icon-512.png"],i=0;
+function nx(){if(i>=F.length)return Promise.resolve();var f=F[i++];$("upr").textContent="تحميل "+i+" / "+F.length;
+return FS.downloadFile({url:base+f+"?v="+V.web,path:dir+"/"+f,directory:"DATA",recursive:true}).then(nx)}
+return nx().then(function(){return FS.getUri({path:dir,directory:"DATA"})}).then(function(u){var p=u.uri.replace(/^file:\/\//,"");
+return WV.setServerBasePath({path:p}).then(function(){return WV.persistServerBasePath()})})}
 function smallUpd(V){setTimeout(function(){if($("ulater"))$("ulater").onclick=function(){UDIS=V.web;ubar(null)}},0);ubar("<b>تحديث جديد متوفر "+V.web+"</b>"+notes(V)+"<div class='row' style='margin-top:8px'><button class='btn' id='ugo'>تحديث الآن</button><button class='btn o' id='ulater'>لاحقاً</button><span id='upr' class='mut'></span></div>");
 $("ulater").onclick=function(){ubar(null)};
 $("ugo").onclick=function(){if(UBUSY)return;UBUSY=true;$("upr").textContent="جاري التحديث…";
-if(UPD){UPD.download({url:V.web_zip,version:V.web}).then(function(b){return UPD.set(b)}).catch(function(e){UBUSY=false;$("upr").textContent="تعذر التحديث، حاول بعد شوي ("+String((e&&(e.message||e.code))||e).slice(0,80)+")"})}
+if(UPD){UPD.download({url:V.web_zip,version:V.web}).then(function(b){return UPD.set(b)}).catch(function(e){ulog("capgo",e);$("upr").textContent="جاري التحديث بطريقة ثانية…";return otaFiles(V)}).catch(function(e){ulog("files",e);UBUSY=false;$("upr").textContent="تعذر التحديث ("+errs(e)+")"})}
+else if(NATIVE){otaFiles(V).catch(function(e){ulog("files",e);UBUSY=false;$("upr").textContent="تعذر التحديث ("+errs(e)+")"})}
 else{(window.caches?caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("rafeeq")==0}).map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}):0}).catch(function(){}).then(function(){location.reload()})}}}
 function bigUpd(V){setTimeout(function(){if($("ulater"))$("ulater").onclick=function(){UDIS="s"+V.shell;ubar(null)}},0);if(PLAT=="ios"){ubar("<b>تحديث كبير متوفر "+V.shell+"</b>"+notes(V)+"<div class='mut' style='margin:6px 0;color:inherit'>"+(V.ios_msg||"نزلت نسخة جديدة من التطبيق، حمّلها من قناة التطبيق.")+"</div><div class='row'>"+(V.ios_url?"<a class='btn' style='text-decoration:none' href='"+V.ios_url+"' target='_blank'>فتح</a>":"")+"<button class='btn o' id='ulater'>لاحقاً</button></div>");$("ulater").onclick=function(){ubar(null)};return}
 ubar("<b>تحديث كبير متوفر "+V.shell+"</b>"+notes(V)+"<div class='bar' style='background:rgba(255,255,255,.25)'><i id='upb' style='background:#fff'></i></div><div class='row'><button class='btn' id='ugo' style='background:#fff;color:var(--ac)'>تحميل</button><button class='btn o' id='ulater'>لاحقاً</button><span id='upr'></span></div>");
