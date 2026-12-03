@@ -100,26 +100,39 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 </section>
 <section class="tab" id="t4"><div id="utop"><div class="mq" id="ust"></div><div class="card" id="uct"></div></div><div class="mut" style="margin:10px 0">العدّاد ثابت فوق والأدعية تحته. اقرأ وادعُ وأنت تطوف وتسعى. للفتوى في حالتك الخاصة راجع عالماً أو حملة الحج والعمرة.</div><div id="umr"></div></section>
 <section class="tab" id="t5">
-<div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><button class="btn" id="qmb1" style="flex:1">📖 قراءة واستماع</button><button class="btn o" id="qmb2" style="flex:1">🎙 تسميع وتصحيح</button></div>
+<div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><button class="btn" id="qmb1" style="flex:1;padding:10px 6px">📖 قراءة</button><button class="btn o" id="qmb3" style="flex:1;padding:10px 6px">🎧 استماع</button><button class="btn o" id="qmb2" style="flex:1;padding:10px 6px">🎙 تسميع</button></div>
 <div id="qm1">
 <div id="qwrap"><h1>📜 القرآن الكريم</h1><div id="qst" class="mut"></div><div id="qlastb"></div><input id="qs" placeholder="ابحث باسم السورة أو رقمها" style="width:100%;text-align:right;margin-bottom:10px"><div id="qsl"></div></div>
-<div id="qread" hidden><div class="card" style="position:sticky;top:env(safe-area-inset-top,0px);z-index:5"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><button class="btn o" id="qback" style="padding:6px 10px">☰ السور</button><b id="qtt"></b><span id="qci" class="mut"></span></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="btn o" id="qpv">⏮</button><button class="btn" id="qpl">▶</button><button class="btn o" id="qnx">⏭</button><select id="qrc" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></select></div><div class="row" style="margin-top:6px"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div><div id="qtx" class="qpage"></div><div class="row" style="justify-content:space-between;margin:10px 0"><button class="btn o" id="qpp">السابقة</button><span id="qpg" class="mut"></span><button class="btn o" id="qpn">التالية</button></div>
+<div id="qread" hidden><div class="card" style="position:sticky;top:env(safe-area-inset-top,0px);z-index:5"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><button class="btn o" id="qback" style="padding:6px 10px">☰ السور</button><b id="qtt"></b><span id="qci" class="mut"></span></div></div><div id="qtx" class="qpage"></div><div class="row" style="justify-content:space-between;margin:10px 0"><button class="btn o" id="qpp">السابقة</button><span id="qpg" class="mut"></span><button class="btn o" id="qpn">التالية</button></div>
 </div></div>
+<div id="qm3" hidden>
+<h1>🎧 الاستماع</h1>
+<div class="card">
+<div class="row"><span>الشيخ</span><select id="qrc" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></select></div>
+<div class="row" style="margin-top:8px"><span>السورة</span><select id="lss" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></select></div>
+</div>
+<div class="card" style="text-align:center">
+<div id="lnow" style="min-height:110px;max-height:40vh;overflow:auto;line-height:2.3;font-size:24px;font-family:'Amiri Quran','Scheherazade New','Noto Naskh Arabic',serif"></div>
+<div id="lci" class="mut" style="margin:6px 0"></div>
+<div class="row" style="justify-content:center;flex-wrap:nowrap;margin:10px 0"><button class="btn o" id="qnx" style="font-size:20px">⏭</button><button class="btn" id="qpl" style="font-size:26px;width:76px;height:76px;border-radius:50%">▶</button><button class="btn o" id="qpv" style="font-size:20px">⏮</button></div>
+<div class="row" style="justify-content:center"><button class="btn o" id="lrp" style="padding:6px 12px">🔁 تكرار السورة: لا</button></div>
+</div>
+<div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
+</div>
 <div id="qm2" hidden>
 <h1>🎙 تسميع وتصحيح</h1>
 <div class="card">
 <div class="row"><span>السورة</span><select id="tss" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></select></div>
 <div class="row" style="margin-top:8px"><span>من آية</span><input id="tsf" type="number" min="1" value="1"><span>إلى</span><input id="tst" type="number" min="1" value="5"><button class="btn o" id="tsfull" style="padding:6px 10px">السورة كاملة</button></div>
 <div class="row" style="margin-top:8px"><span>الشيخ</span><select id="tsr" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></select></div>
-<p class="mut" style="margin:8px 0 0">اقرأ من حفظك والنص مخفي. تحتاج نت وميكروفون ومتصفح Chrome. «صح» تعني تطابق الكلمات فقط، ولا تشمل التجويد والحركات.</p>
+<p class="mut" style="margin:8px 0 0">اقرأ من حفظك والنص مخفي. تحتاج نت وميكروفون. «صح» تعني تطابق الكلمات فقط، ولا تشمل التجويد والحركات.</p>
 </div>
 <button class="btn" id="ttb" style="width:100%;font-size:17px;padding:14px">🧑‍🏫 تسميع آية آية (تصحيح فوري)</button><button class="btn o" id="tsb" style="width:100%;margin-top:8px">🎙 مراجعة النطاق كاملاً</button>
 <div id="tsm" class="mut" style="margin:8px 0"></div>
 <div id="tsx"></div>
 </div>
-<div class="mut" style="margin-top:14px">التلاوات من <a href="https://everyayah.com/" target="_blank" rel="noopener" style="color:var(--ac)">everyayah.com</a>، جزى الله القرّاء والقائمين عليه خيراً. نص المصحف من Al-Quran Cloud API.</div>
 </section>
-<footer>الإصدار 2.1</footer>
+<footer>الإصدار 2.2</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div></div>
 <nav>
@@ -336,14 +349,15 @@ function qpage(p,keep){p=Math.max(1,Math.min(604,p));QPG=p;var L=PGX[p]||[],h=""
 L.forEach(function(c){var si=c[0],k=c[1],S=QD[si],t=S.a[k];
 if(k==0){h+="<div class='qsh'>"+S.name+"</div>";if(si!=0&&si!=8)h+="<span class='qbs'>"+QD[0].a[0]+"</span>";if(si!=0)t=qbism(t);}
 h+="<span class='qv"+(si==0&&k==0?" qbs":"")+"' data-s='"+si+"' data-k='"+k+"'>"+t+" <span class='qn'>"+(k+1)+"</span> </span>"});
-$("qtx").innerHTML=h;if(L.length)QN=L[0][0];
-$("qtx").querySelectorAll(".qv").forEach(function(d){d.onclick=function(){qplay([+d.dataset.s,+d.dataset.k])}});
-$("qpg").textContent="صفحة "+p+" / 604";$("qtt").textContent=QD[QN].name;qdi();qui();if(!keep)window.scrollTo(0,0)}
-function qui(){$("qpl").textContent=QP?"⏸":"▶";
-$("qtx").querySelectorAll(".qv").forEach(function(d){d.classList.toggle("cur",!!QCUR&&+d.dataset.s==QCUR[0]&&+d.dataset.k==QCUR[1])});
-$("qci").textContent=QCUR?"آية "+(QCUR[1]+1):"";
-var e=QCUR&&QP?$("qtx").querySelector(".qv.cur"):null;if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}
-function qopen(si,k){qstopAll();AU.pause();QP=false;QCUR=null;TSCB=null;$("qwrap").hidden=true;$("qread").hidden=false;$("qer").textContent="";
+$("qtx").innerHTML=h;var RS=L.length?L[0][0]:0;if(L.length){QL={s:L[0][0],i:L[0][1]};sv("qlast",QL)}
+$("qpg").textContent="صفحة "+p+" / 604";$("qci").textContent="ص "+p;$("qtt").textContent=QD[RS].name;if(!keep)window.scrollTo(0,0)}
+function qui(){$("qpl").textContent=QP?"⏸":"▶";if(!QD)return;var c=QCUR;
+$("lnow").innerHTML=c?QD[c[0]].a[c[1]]+" <span class='qn'>"+(c[1]+1)+"</span>":"<span class='mut' style='font-family:system-ui;font-size:15px'>اختر السورة واضغط ▶</span>";
+$("lci").textContent=c?QD[c[0]].name+" · آية "+(c[1]+1)+" من "+QD[c[0]].a.length:QD[QN].name;
+try{if(c&&navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:QD[c[0]].name+" · آية "+(c[1]+1),artist:RC[QR].n,album:"رفيق المسلم"})}catch(e){}}
+var LRP=ld("lrep",false);
+function lnext(c){var s=c[0],k=c[1];if(k+1<QD[s].a.length)return[s,k+1];if(LRP)return[s,0];if(s+1<QD.length)return[s+1,0];return null}
+function qopen(si,k){$("qwrap").hidden=true;$("qread").hidden=false;
 qpage(QD[si].pg[k],true);window.scrollTo(0,0);
 if(k>0){var e=$("qtx").querySelector(".qv[data-s='"+si+"'][data-k='"+k+"']");if(e)e.scrollIntoView({block:"center"})}}
 $("qpn").onclick=function(){qpage(QPG+1)};$("qpp").onclick=function(){qpage(QPG-1)};
@@ -357,17 +371,17 @@ return caches.open("qaudio").then(function(c){return c.match(u)}).then(function(
 function qbuf(c){var u=qurl(c);if(!QBUF[u])QBUF[u]=qraw(u).then(function(ab){return new Promise(function(ok,no){acx().decodeAudioData(ab,ok,no)})});return QBUF[u]}
 function qplay(c){qstopAll();AU.pause();TSCB=null;QCUR=c;QP=true;$("qer").textContent="";var g=QGEN,ctx=acx();ctx.resume();qui();qsched(c,ctx.currentTime+0.05,g)}
 function qsched(c,when,g){qbuf(c).then(function(buf){if(g!==QGEN)return;var ctx=acx(),x=ctx.createBufferSource();x.buffer=buf;x.connect(ctx.destination);
-var st=Math.max(when,ctx.currentTime+0.03);x.start(st);QSRCS.push(x);var end=st+buf.duration,n=qnext(c);
+var st=Math.max(when,ctx.currentTime+0.03);x.start(st);QSRCS.push(x);var end=st+buf.duration,n=lnext(c);
 if(n)qbuf(n).catch(function(){});
-QEV.push({g:g,t:st,f:function(){QCUR=c;QL={s:c[0],i:c[1]};sv("qlast",QL);var pg=QD[c[0]].pg[c[1]];if(pg!=QPG)qpage(pg,true);qui();delete QBUF[qurl(c)];if(n)qsched(n,end,g)}});
+QEV.push({g:g,t:st,f:function(){QCUR=c;if(QN!=c[0]){QN=c[0];$("lss").value=QN;sv("lsur",QN);qdi()}qui();delete QBUF[qurl(c)];if(n)qsched(n,end,g)}});
 if(!n)QEV.push({g:g,t:end,f:function(){QP=false;qui()}})
 }).catch(function(){if(g!==QGEN)return;QP=false;qui();$("qer").textContent="تعذر تشغيل الصوت. تأكد من النت أو جرّب شيخاً آخر."})}
 function qend(){if(TSCB){var f=TSCB;TSCB=null;f()}}
 AUS[0].onended=AUS[1].onended=qend;
-$("qpl").onclick=function(){if(QP){if(AC)AC.suspend();QP=false;qui()}else if(QCUR){if(AC&&AC.state=="suspended"){AC.resume();QP=true;qui()}else qplay(QCUR)}else{var L=PGX[QPG];if(L&&L.length)qplay(L[0])}};
-$("qnx").onclick=function(){var n=QCUR?qnext(QCUR):(PGX[QPG]||[])[0];if(n)qplay(n)};
+$("qpl").onclick=function(){if(QP){if(AC)AC.suspend();QP=false;qui()}else if(QCUR){if(AC&&AC.state=="suspended"){AC.resume();QP=true;qui()}else qplay(QCUR)}else qplay([QN,0])};
+$("qnx").onclick=function(){var n=QCUR?qnext(QCUR):[QN,0];if(n)qplay(n)};
 $("qpv").onclick=function(){if(!QCUR)return;var s=QCUR[0],k=QCUR[1],c=k>0?[s,k-1]:(s>0?[s-1,QD[s-1].a.length-1]:null);if(c)qplay(c)};
-$("qback").onclick=function(){qstopAll();AU.pause();QP=false;QCUR=null;$("qread").hidden=true;$("qwrap").hidden=false;qlist()};
+$("qback").onclick=function(){$("qread").hidden=true;$("qwrap").hidden=false;qlist()};
 function qbism(t){var w=t.split(" ");if(w.length>4&&nz(w.slice(0,4).join(" "))=="بسم الله الرحمن الرحيم")return w.slice(4).join(" ");return t}
 function tone(ok){try{var C=acx(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.type=ok?"sine":"square";g.gain.value=0.15;var t=C.currentTime;if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+0.15)}else{o.frequency.setValueAtTime(200,t)}o.start(t);o.stop(t+(ok?0.35:0.4))}catch(e){}}
 var TT=null,TTR=null;
@@ -394,7 +408,7 @@ $("tsx").innerHTML=h+"<span class='qn'>"+(T.k+1)+"</span></div>";tone(ok);
 if(ok){$("tsm").textContent="✅ صح";setTimeout(function(){if(TT===T)ttNext(T)},1200)}
 else{$("tsm").textContent="❌ غلط، اسمع الآية الصحيحة";tsplay(T.si,T.k);ttBtns(T)}}
 $("ttb").onclick=function(){if(TT){ttStop();return}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("tsm").textContent="المتصفح ما يدعم التعرف على الصوت. افتح التطبيق من Chrome.";return}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("tsm").textContent="جهازك ما يدعم التعرف على الصوت حالياً.";return}
 var si=+$("tss").value,f=Math.max(1,+$("tsf").value||1),t=Math.min(QD[si].a.length,+$("tst").value||f);
 qstopAll();AU.pause();acx().resume();TT={si:si,k:f-1,t:t};$("ttb").textContent="⏹ إيقاف التسميع";ttListen()};
 $("tsfull").onclick=function(){var n=QD[+$("tss").value].a.length;$("tsf").value=1;$("tst").value=n};
@@ -415,7 +429,7 @@ QDL=true;$("qdl").textContent="⏹ إيقاف";var done=0,i=0,err=false;
 function next(){if(!QDL||err||i>=ks.length)return Promise.resolve();var u=ks[i++];
 return c.match(u).then(function(h){if(h){done++;$("qdi").textContent=done+" / "+ks.length;return}
 return fetch(u).then(function(r){if(!r.ok)throw 0;return c.put(u,r)}).then(function(){done++;$("qdi").textContent=done+" / "+ks.length})}).then(next)}
-return Promise.all([next(),next(),next()]).catch(function(){err=true;$("qer").textContent="تعذر التحميل: ممكن المصدر ما يسمح بالتحميل داخل التطبيق أو انقطع النت."}).then(function(){QDL=false;qdi()})})};
+return Promise.all([next(),next(),next()]).catch(function(){err=true;$("qer").textContent="تعذر التحميل، تأكد من اتصال النت وأعد المحاولة."}).then(function(){QDL=false;qdi()})})};
 function nz(t){return t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[\u0671\u0622\u0623\u0625]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u064A ]/g," ").replace(/\s+/g," ").trim()}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
 function weq(a,b){if(a==b)return true;var L=Math.max(a.length,b.length);return L>3&&lev(a,b)/L<=0.34}
@@ -438,7 +452,7 @@ function tsinit(){$("tsm").textContent=QD?"":"جاري تحميل نص القر�
 $("tss").innerHTML=QD.map(function(x,i){return "<option value='"+i+"'>"+x.n+". "+x.name+"</option>"}).join("");
 $("tsr").innerHTML=RC.map(function(r,i){return "<option value='"+i+"'>"+r.n+"</option>"}).join("");$("tsr").value=QR;tsrange()})}
 function tsStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){$("tsm").textContent="المتصفح ما يدعم التعرف على الصوت. افتح التطبيق من Chrome.";return}
+if(!SR){$("tsm").textContent="جهازك ما يدعم التعرف على الصوت حالياً.";return}
 AU.pause();TSDONE=false;TSP="";TSC="";TSON=true;$("tsx").innerHTML="";$("tsb").textContent="⏹ إنهاء التسميع";$("tsm").textContent="🎙 جارٍ الاستماع… اقرأ من حفظك";
 TSR=new SR();TSR.lang="ar-SA";TSR.continuous=true;TSR.interimResults=true;
 TSR.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=" "+e.results[i][0].transcript;TSC=t;$("tsm").textContent="🎙 جارٍ الاستماع… ("+nz(TSP+" "+TSC).split(" ").filter(Boolean).length+" كلمة)"};
@@ -466,9 +480,14 @@ $("tsx").innerHTML=h+(nb?"<button class='btn' id='tsall' style='margin-top:10px'
 $("tsx").querySelectorAll(".tsp").forEach(function(b){b.onclick=function(){tsplay(si,+b.dataset.k)}});
 if($("tsall"))$("tsall").onclick=function(){var i=0;(function nx(){if(i<bl.length)tsplay(si,bl[i++],nx)})()}}
 function qmode(m){if(TT)ttStop();if(TSON){TSON=false;TSDONE=true;try{TSR.abort()}catch(e){}$("tsb").textContent="🎙 مراجعة النطاق كاملاً"}
-$("qm1").hidden=m!=1;$("qm2").hidden=m!=2;$("qmb1").className="btn"+(m==1?"":" o");$("qmb2").className="btn"+(m==2?"":" o");
-if(m==2)tsinit();else qinit()}
-$("qmb1").onclick=function(){qmode(1)};$("qmb2").onclick=function(){qmode(2)};
+[1,2,3].forEach(function(i){$("qm"+i).hidden=m!=i;$("qmb"+i).className="btn"+(m==i?"":" o")});$("qmb1").style.padding=$("qmb2").style.padding=$("qmb3").style.padding="10px 6px";
+if(m==2)tsinit();else if(m==3)linit();else qinit()}
+$("qmb1").onclick=function(){qmode(1)};$("qmb2").onclick=function(){qmode(2)};$("qmb3").onclick=function(){qmode(3)};
+function lrpui(){$("lrp").textContent="🔁 تكرار السورة: "+(LRP?"نعم":"لا");$("lrp").className="btn"+(LRP?"":" o")}
+$("lrp").onclick=function(){LRP=!LRP;sv("lrep",LRP);lrpui()};lrpui();
+function linit(){$("lci").textContent=QD?"":"جاري تحميل نص القرآن…";qfetch(function(){if(!$("lss").options.length){$("lss").innerHTML=QD.map(function(x,i){return "<option value='"+i+"'>"+x.n+". "+x.name+"</option>"}).join("");QN=ld("lsur",0);$("lss").value=QN}qui();qdi()})}
+$("lss").onchange=function(){QN=+$("lss").value;sv("lsur",QN);qstopAll();QP=false;QCUR=null;qui();qdi()};
+try{if(navigator.mediaSession){navigator.mediaSession.setActionHandler("play",function(){$("qpl").click()});navigator.mediaSession.setActionHandler("pause",function(){$("qpl").click()});navigator.mediaSession.setActionHandler("nexttrack",function(){$("qnx").click()});navigator.mediaSession.setActionHandler("previoustrack",function(){$("qpv").click()})}}catch(e){}
 $("tss").onchange=tsrange;
 $("tsb").onclick=function(){if(TSON)tsStop();else tsStart()};
 function qinit(){if(QD){qlist();return}qfetch(function(){qlist()})}
