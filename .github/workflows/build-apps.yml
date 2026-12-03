@@ -77,7 +77,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           WV=$(node -p "require('./version.json').web")
-          mkdir -p b && cp index.html sw.js manifest.json icon-192.png icon-512.png version.json b/
+          mkdir -p b && cp index.html sw.js manifest.json icon-192.png icon-512.png version.json mushaf.json b/
           (cd b && zip -qr ../web.zip .)
           gh release view "web-$WV" >/dev/null 2>&1 || gh release create "web-$WV" --title "تحديث $WV" --notes "Web bundle $WV" --latest=false
           gh release upload "web-$WV" web.zip --clobber
