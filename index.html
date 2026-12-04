@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>رفيق المسلم</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f7a52">
@@ -90,6 +90,18 @@ body.mopen{overflow:hidden}body.mopen #gear,body.mopen nav,body.mopen #ubar{disp
 #mtop,#mbot{position:absolute;left:0;right:0;z-index:3;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;box-shadow:0 2px 12px rgba(0,0,0,.25);transition:transform .2s}
 #mtop{top:0;padding-top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateY(-110%)}#mbot{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);transform:translateY(110%)}
 #mus.ui #mtop,#mus.ui #mbot{transform:none}#mtop .btn,#mbot .btn{padding:8px 12px}
+
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+*{-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{display:none}html{scrollbar-width:none}
+.btn,nav button,.qs,.zk,.prow{transition:transform .12s ease,opacity .12s ease}
+.btn:active,nav button:active,.qs:active{transform:scale(.96);opacity:.85}
+.tab.on{animation:tabin .22s ease-out}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#mus:not([hidden]){animation:musin .2s ease-out}
+@keyframes musin{from{opacity:0}to{opacity:1}}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 </style>
 </head>
@@ -185,7 +197,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.5.2</footer>
+<footer id="ftv">الإصدار 2.5.3</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <div id="mus" hidden><div id="mtop"><button class="btn o" id="mclose">✕</button><b id="mtt"></b><button class="btn o" id="mjump">صفحة</button></div><div id="mp"></div><div id="mbot"><button class="btn o" id="mnext">التالية ◀</button><span id="mpgi" class="mut"></span><button class="btn o" id="mprev">▶ السابقة</button></div></div>
@@ -418,6 +430,11 @@ $("mclose").onclick=mclose;
 $("mjump").onclick=function(){var n=prompt("رقم الصفحة (1 - 604)",MCUR);n=parseInt(n);if(n>=1&&n<=604)mgo(n,false)};
 $("mnext").onclick=function(){mgo(MCUR+1,true)};$("mprev").onclick=function(){mgo(MCUR-1,true)};
 
+
+/* ===== Native feel: block pinch / double-tap zoom ===== */
+document.addEventListener("gesturestart",function(e){e.preventDefault()},{passive:false});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("contextmenu",function(e){if(!e.target.closest("input,textarea"))e.preventDefault()});
 /* ===== Android back button ===== */
 try{if(PL.App)PL.App.addListener("backButton",function(){
 if(!$("mus").hidden){mclose();return}
@@ -737,7 +754,7 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.5.2",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.5.3",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}

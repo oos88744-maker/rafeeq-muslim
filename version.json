@@ -1,8 +1,8 @@
 {
-  "web": "2.5.2",
+  "web": "2.5.3",
   "shell": "3",
-  "notes": "المصحف صار داخل التطبيق ويشتغل بدون نت، وزر الرجوع صار يرجعك بدل ما يطلعك من التطبيق.",
-  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.5.2.zip",
+  "notes": "التطبيق صار يتصرف مثل التطبيقات: بدون تكبير للشاشة، وبدون تمطيط، وفيه حركات انتقال ناعمة بين الأقسام.",
+  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.5.3.zip",
   "android_apk": "https://github.com/oos88744-maker/rafeeq-muslim/releases/download/shell-3/rafeeq-muslim.apk",
   "ios_msg": "نزلت نسخة جديدة من التطبيق، حمّلها من قناة التطبيق.",
   "ios_url": ""
