@@ -1,8 +1,8 @@
 {
-  "web": "2.5.0",
+  "web": "2.5.1",
   "shell": "2",
   "notes": "المصحف صار بصفحات مصحف المدينة الأصلية بخط مجمع الملك فهد، وتقلّب الصفحات يمين ويسار مثل المصحف.",
-  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.5.0.zip",
+  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.5.1.zip",
   "android_apk": "https://github.com/oos88744-maker/rafeeq-muslim/releases/download/shell-2/rafeeq-muslim.apk",
   "ios_msg": "نزلت نسخة جديدة من التطبيق، حمّلها من قناة التطبيق.",
   "ios_url": ""
