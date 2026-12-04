@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.5.1</footer>
+<footer id="ftv">الإصدار 2.5.2</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <div id="mus" hidden><div id="mtop"><button class="btn o" id="mclose">✕</button><b id="mtt"></b><button class="btn o" id="mjump">صفحة</button></div><div id="mp"></div><div id="mbot"><button class="btn o" id="mnext">التالية ◀</button><span id="mpgi" class="mut"></span><button class="btn o" id="mprev">▶ السابقة</button></div></div>
@@ -376,9 +376,12 @@ var JN=["","الأول","الثاني","الثالث","الرابع","الخام
 function juzOf(v){var j=1;for(var i=0;i<30;i++)if(v>=JUZ[i][0]*1000+JUZ[i][1])j=i+1;return j}
 function arn(n){return Number(n).toLocaleString("ar-SA")}
 function mload(cb,fail){if(MSH){cb();return}fetch("mushaf.json").then(function(r){return r.json()}).then(function(d){MSH=d;cb()}).catch(function(){fail&&fail()})}
-function mfont(name,file){if(MFL[name])return MFL[name];var url=MBASE+"m/"+file;
+function mfont(name,file){if(MFL[name])return MFL[name];
+if(NATIVE){MFL[name]=fetch("m/"+file).then(function(r){if(!r.ok)throw new Error("local "+r.status);return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){ulog("font-local "+file,e);delete MFL[name];return mfontR(name,file)});return MFL[name]}
+return mfontR(name,file)}
+function mfontR(name,file){if(MFL["R"+name])return MFL["R"+name];var url="https://rafeeq-muslim.oos88744.workers.dev/m/"+file;if(!NATIVE)url="m/"+file;
 var get=window.caches?caches.open("mfonts").then(function(c){return c.match(url).then(function(r){return r||fetch(url).then(function(x){if(!x.ok)throw new Error("font "+x.status);c.put(url,x.clone()).catch(function(){});return x})})}).catch(function(){return fetch(url)}):fetch(url);
-MFL[name]=get.then(function(r){return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){delete MFL[name];throw e});return MFL[name]}
+MFL["R"+name]=get.then(function(r){return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){if(NATIVE)ulog("font-remote "+file,e);delete MFL["R"+name];throw e});return MFL["R"+name]}
 function pfont(p){return mfont("QP"+p,"p"+String(p).padStart(3,"0")+".woff2")}
 function pfirst(p){var L=MSH.p[p-1];for(var i=0;i<L.length;i++)if(L[i][0]!="h"&&L[i][0]!="b")return L[i][0][1];return 1001}
 function psurah(p){var v=pfirst(p),s=Math.floor(v/1000);var L=MSH.p[p-1];if(L[0][0]=="h")s=L[0][1];return s}
@@ -415,6 +418,13 @@ $("mclose").onclick=mclose;
 $("mjump").onclick=function(){var n=prompt("رقم الصفحة (1 - 604)",MCUR);n=parseInt(n);if(n>=1&&n<=604)mgo(n,false)};
 $("mnext").onclick=function(){mgo(MCUR+1,true)};$("mprev").onclick=function(){mgo(MCUR-1,true)};
 
+/* ===== Android back button ===== */
+try{if(PL.App)PL.App.addListener("backButton",function(){
+if(!$("mus").hidden){mclose();return}
+if(!$("pnl").hidden){$("pnl").hidden=true;return}
+if(!$("ubar").hidden){ubar(null);return}
+if(CG!="home"){go("home");return}
+if(PL.App.minimizeApp)PL.App.minimizeApp();else PL.App.exitApp()})}catch(e){}
 /* ===== Navigation ===== */
 var GR={home:[["th",""]],quran:[["t5",""]],hifz:[["tz",""]],ibadat:[["tp","🕌 الصلاة والقبلة"],["t3","🌙 الصيام"],["t4","🕋 العمرة"]],adhkar:[["ta","📿 الأذكار"],["t1","🔢 المسبحة"]]},CG="home",CS={};
 function stopTs(){try{if(TT)ttStop();if(TSON){TSON=false;TSDONE=true;try{TSR.abort()}catch(e){}$("tsb").textContent="🎙 مراجعة النطاق كاملاً"}}catch(e){}}
@@ -727,7 +737,7 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.5.1",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.5.2",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}

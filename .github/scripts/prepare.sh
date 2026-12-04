@@ -3,13 +3,14 @@
 set -euo pipefail
 mkdir -p shell/www
 cp index.html sw.js manifest.json icon-192.png icon-512.png version.json mushaf.json shell/www/
+cp -r m shell/www/m
 cd shell
 cat > package.json <<'J'
 { "name": "rafeeq-muslim", "version": "2.0.0", "private": true }
 J
 npm install --no-audit --no-fund \
   @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/ios@7 \
-  @capacitor/filesystem@7 @capawesome-team/capacitor-file-opener@7 \
+  @capacitor/filesystem@7 @capacitor/app@7 @capawesome-team/capacitor-file-opener@7 \
   @capgo/capacitor-updater@lts-v7
 cat > capacitor.config.json <<J
 {
