@@ -1,8 +1,8 @@
 {
-  "web": "2.7.0",
+  "web": "2.7.1",
   "shell": "5",
-  "notes": "في المصحف: اضغط مطوّلاً على أي آية للتشغيل والتفسير والتكرار والعلامات والنسخ. مشغّل تلاوة مع تكرار وسرعة، وإخفاء أشرطة الجوال وقت القراءة.",
-  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.7.0.zip",
+  "notes": "خط المصحف صار أكبر وبدون فراغات، وشريط الآية بتصميم جديد، ونوع السورة مكية أو مدنية.",
+  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.7.1.zip",
   "android_apk": "https://github.com/oos88744-maker/rafeeq-muslim/releases/download/shell-5/rafeeq-muslim.apk",
   "ios_msg": "نزلت نسخة جديدة من التطبيق، حمّلها من قناة التطبيق.",
   "ios_url": ""
