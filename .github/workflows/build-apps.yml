@@ -30,6 +30,8 @@ jobs:
         run: |
           cd shell
           npx cap add android
+          D=android/app/src/main/java/$(echo "$APP_ID" | tr . /)
+          for f in ImmersivePlugin MainActivity; do sed "s/APP_PKG/$APP_ID/" ../.github/native/$f.java > $D/$f.java; done
           npx cap sync android
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' $M
