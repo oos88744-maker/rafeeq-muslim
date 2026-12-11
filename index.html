@@ -198,7 +198,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.6.0</footer>
+<footer id="ftv">الإصدار 2.6.1</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button><button class="btn o" data-th="black">أسود</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <div id="mus" hidden><div id="mtop"><button class="btn o" id="mclose">✕</button><b id="mtt"></b><button class="btn o" id="mjump">صفحة</button></div><div id="mp"></div><div id="mbot"><button class="btn o" id="mnext">التالية ◀</button><span id="mpgi" class="mut"></span><button class="btn o" id="mprev">▶ السابقة</button></div></div>
@@ -757,14 +757,14 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.6.0",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.6.1",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}
 $("appv").textContent=APPV;$("ftv").textContent="الإصدار "+APPV;
-(function(){if(PLAT=="web"||ld("reg",0))return;var id=ld("did",null);
+(function(){if(PLAT=="web"||ld("reg2",0))return;var id=ld("did",null);
 if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12));sv("did",id)}
-fetch("https://rafeeq-api.oos88744.workers.dev/i",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,p:PLAT})}).then(function(r){if(r.ok)sv("reg",1)}).catch(function(){})})();
+fetch("https://rafeeq-api.oos88744.workers.dev/i",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,p:PLAT})}).then(function(r){if(r.ok)sv("reg2",1)}).catch(function(){})})();
 var UDIS=null,VURL="https://rafeeq-muslim.oos88744.workers.dev/version.json",UBUSY=false;
 function vcmp(a,b){a=String(a||0).split(".").map(Number);b=String(b||0).split(".").map(Number);for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
 function shellV(){if(!UPD)return Promise.resolve(null);return UPD.current().then(function(c){return c.native}).catch(function(){return "0"})}
