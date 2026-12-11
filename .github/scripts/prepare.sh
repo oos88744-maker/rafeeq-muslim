@@ -3,7 +3,7 @@
 set -euo pipefail
 mkdir -p shell/www
 cp index.html sw.js manifest.json icon-192.png icon-512.png version.json mushaf.json shell/www/
-cp -r m shell/www/m
+cp -r m2 shell/www/m2
 cd shell
 cat > package.json <<'J'
 { "name": "rafeeq-muslim", "version": "2.0.0", "private": true }

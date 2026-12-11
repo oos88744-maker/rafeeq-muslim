@@ -1,7 +1,7 @@
 /version.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-store
-/m/*
+/m2/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 /mushaf.json

@@ -11,7 +11,8 @@
 :root{--bg:#f6f3ec;--card:#fff;--tx:#1d2b24;--mut:#6b7a72;--ac:#1f7a52;--ac2:#d9efe4;--bd:#e3ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101814;--card:#18231d;--tx:#e8efe9;--mut:#93a39a;--ac:#3fc08a;--ac2:#1f3a2e;--bd:#27382f}}
 :root[data-theme="dark"]{--bg:#101814;--card:#18231d;--tx:#e8efe9;--mut:#93a39a;--ac:#3fc08a;--ac2:#1f3a2e;--bd:#27382f}
-:root[data-theme="eye"]{--bg:#f1e4c8;--card:#f8edd6;--tx:#3b2f1e;--mut:#7a6a50;--ac:#7a5a1f;--ac2:#eadbb8;--bd:#d9c6a0}
+:root[data-theme="black"]{--bg:#000;--card:#111;--tx:#f0f0f0;--mut:#9a9a9a;--ac:#3fc08a;--ac2:#0f2a1f;--bd:#222}
+[data-theme="eye"]{--bg:#f1e4c8;--card:#f8edd6;--tx:#3b2f1e;--mut:#7a6a50;--ac:#7a5a1f;--ac2:#eadbb8;--bd:#d9c6a0}
 #gear{position:fixed;left:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:20px;cursor:pointer}
 #pnl{position:fixed;left:12px;bottom:calc(116px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;width:240px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 #pnl[hidden],#ubar[hidden]{display:none}
@@ -78,15 +79,15 @@ body.imm{padding-bottom:12px}body.imm.ish{padding-bottom:76px}body.imm.ish nav{d
 #mus{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:hidden}#mus[hidden]{display:none}
 body.mopen{overflow:hidden}body.mopen #gear,body.mopen nav,body.mopen #ubar{display:none}
 #mp{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;direction:rtl;scrollbar-width:none;overscroll-behavior-x:contain}#mp::-webkit-scrollbar{display:none}
-.mpage{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 6px);position:relative}
-.mph{width:100%;max-width:620px;display:flex;justify-content:space-between;color:var(--mut);font-size:13px;padding:0 6px 4px}
-.mlines{width:100%;max-width:620px;font-size:var(--mfs);color:var(--tx);direction:rtl;transition:opacity .2s}
+.mpage{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 6px) 5px calc(env(safe-area-inset-bottom,0px) + 6px);position:relative}
+.mph{width:100%;max-width:680px;display:flex;justify-content:space-between;color:var(--mut);font-size:13px;padding:0 6px 4px}
+.mlines{width:100%;max-width:680px;color:var(--tx);direction:rtl;transition:opacity .2s}
 .mpage.ld .mlines{opacity:0}.mpage.ld:after{content:"جاري تحميل الصفحة…";position:absolute;top:50%;left:0;right:0;text-align:center;color:var(--mut);font-size:14px}
-.ml{height:calc(var(--mfs)*var(--mlh,1.62));display:flex;align-items:center;white-space:nowrap}
+.ml{height:calc(1em*var(--plh,1.62));display:flex;align-items:center;white-space:nowrap}
 .mt{justify-content:space-between}.mfirst .mt{justify-content:center;gap:.3em}.mfirst{display:flex;flex-direction:column;justify-content:center}
 .mb{justify-content:center;font-family:BSML;direction:ltr}
-.mh{justify-content:center}.mhb{width:100%;height:84%;border:2px solid var(--ac);outline:1px solid var(--ac);outline-offset:2px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:SURAHS;font-size:calc(var(--mfs)*1.6);line-height:1;color:var(--tx);background:var(--ac2)}
-.mpn{color:var(--mut);font-size:13px;margin-top:4px}
+.mh{justify-content:center}.mhb{width:100%;height:84%;font-size:1.5em!important;border:2px solid var(--ac);outline:1px solid var(--ac);outline-offset:2px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:SURAHS;font-size:calc(var(--mfs)*1.6);line-height:1;color:var(--tx);background:var(--ac2)}
+.mk{font-style:normal;color:var(--ac)}.mpn{color:var(--mut);font-size:13px;margin-top:4px}
 #mtop,#mbot{position:absolute;left:0;right:0;z-index:3;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;box-shadow:0 2px 12px rgba(0,0,0,.25);transition:transform .2s}
 #mtop{top:0;padding-top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateY(-110%)}#mbot{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);transform:translateY(110%)}
 #mus.ui #mtop,#mus.ui #mbot{transform:none}#mtop .btn,#mbot .btn{padding:8px 12px}
@@ -197,9 +198,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.5.3</footer>
+<footer id="ftv">الإصدار 2.6.0</footer>
 </main>
-<button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
+<button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button><button class="btn o" data-th="black">أسود</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <div id="mus" hidden><div id="mtop"><button class="btn o" id="mclose">✕</button><b id="mtt"></b><button class="btn o" id="mjump">صفحة</button></div><div id="mp"></div><div id="mbot"><button class="btn o" id="mnext">التالية ◀</button><span id="mpgi" class="mut"></span><button class="btn o" id="mprev">▶ السابقة</button></div></div>
 <nav>
 <button class="on" data-n="home"><b>🏠</b>الرئيسية</button><button data-n="quran"><b>📜</b>القرآن</button><button data-n="hifz"><b>🧠</b>الحفظ</button><button data-n="ibadat"><b>🕋</b>العبادات</button><button data-n="adhkar"><b>📿</b>الأذكار</button>
@@ -389,9 +390,9 @@ function juzOf(v){var j=1;for(var i=0;i<30;i++)if(v>=JUZ[i][0]*1000+JUZ[i][1])j=
 function arn(n){return Number(n).toLocaleString("ar-SA")}
 function mload(cb,fail){if(MSH){cb();return}fetch("mushaf.json").then(function(r){return r.json()}).then(function(d){MSH=d;cb()}).catch(function(){fail&&fail()})}
 function mfont(name,file){if(MFL[name])return MFL[name];
-if(NATIVE){MFL[name]=fetch("m/"+file).then(function(r){if(!r.ok)throw new Error("local "+r.status);return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){ulog("font-local "+file,e);delete MFL[name];return mfontR(name,file)});return MFL[name]}
+if(NATIVE){MFL[name]=fetch("m2/"+file).then(function(r){if(!r.ok)throw new Error("local "+r.status);return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){ulog("font-local "+file,e);delete MFL[name];return mfontR(name,file)});return MFL[name]}
 return mfontR(name,file)}
-function mfontR(name,file){if(MFL["R"+name])return MFL["R"+name];var url="https://rafeeq-muslim.oos88744.workers.dev/m/"+file;if(!NATIVE)url="m/"+file;
+function mfontR(name,file){if(MFL["R"+name])return MFL["R"+name];var url="https://rafeeq-muslim.oos88744.workers.dev/m2/"+file;if(!NATIVE)url="m2/"+file;
 var get=window.caches?caches.open("mfonts").then(function(c){return c.match(url).then(function(r){return r||fetch(url).then(function(x){if(!x.ok)throw new Error("font "+x.status);c.put(url,x.clone()).catch(function(){});return x})})}).catch(function(){return fetch(url)}):fetch(url);
 MFL["R"+name]=get.then(function(r){return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){if(NATIVE)ulog("font-remote "+file,e);delete MFL["R"+name];throw e});return MFL["R"+name]}
 function pfont(p){return mfont("QP"+p,"p"+String(p).padStart(3,"0")+".woff2")}
@@ -402,8 +403,8 @@ var L=MSH.p[p-1],h="",v=pfirst(p),S=QD?QD[psurah(p)-1].name:"";
 h+="<div class='mph'><span>الجزء "+JN[juzOf(v)]+"</span><span class='mps' data-s='"+psurah(p)+"'>"+S+"</span></div><div class='mlines"+(p<3?" mfirst":"")+"' style='font-family:QP"+p+"'>";
 L.forEach(function(ln){if(ln[0]=="h")h+="<div class='ml mh'><div class='mhb'><span>"+SNM[ln[1]-1]+"</span></div></div>";
 else if(ln[0]=="b")h+="<div class='ml mb'>"+ln[1]+"</div>";
-else h+="<div class='ml mt'>"+ln.map(function(w){return "<span data-v='"+w[1]+"'>"+w[0]+"</span>"}).join(" ")+"</div>"});
-h+="</div><div class='mpn'>"+arn(p)+"</div>";el.innerHTML=h;el.classList.add("ld");
+else h+="<div class='ml mt'>"+ln.map(function(w){var g=w[0],i=g.lastIndexOf(" ");return "<span data-v='"+w[1]+"'>"+(i>0?g.slice(0,i)+"<i class='mk'>"+g.slice(i+1)+"</i>":g)+"</span>"}).join("")+"</div>"});
+h+="</div><div class='mpn'>"+arn(p)+"</div>";el.innerHTML=h;psize(el,p);el.classList.add("ld");
 pfont(p).then(function(){el.classList.remove("ld")}).catch(function(){el.classList.remove("ld");el.querySelector(".mlines").innerHTML="<div class='mut' style='text-align:center;padding:40px 10px'>تعذر تحميل الصفحة، تأكد من النت.<br><button class='btn' onclick='mretry("+p+")'>إعادة المحاولة</button></div>"})}
 function mretry(p){var el=document.getElementById("mpg"+p);el.dataset.r="";mrender(p)}
 function mbuild(){if(MBUILT)return;MBUILT=true;var h="";for(var p=1;p<=604;p++)h+="<div class='mpage' id='mpg"+p+"' data-p='"+p+"'></div>";$("mp").innerHTML=h;
@@ -421,7 +422,9 @@ mload(function(){mbuild();$("mus").hidden=false;document.body.classList.add("mop
 requestAnimationFrame(function(){mgo(p||MCUR||1,false)})},function(){alert("تعذر فتح المصحف")})}
 window.addEventListener("popstate",function(){if(!$("mus").hidden)mclose(true)});
 function mclose(fromPop){if(!fromPop)try{history.back()}catch(e){}$("mus").hidden=true;document.body.classList.remove("mopen");if(typeof qlist=="function"&&QD)qlist()}
-function msize(){var W=Math.min(window.innerWidth-16,620),H=window.innerHeight;
+function psize(el,p){var W=Math.min(window.innerWidth-10,680),H=window.innerHeight,k=(MSH.k&&MSH.k[p-1])||17,fs=Math.min(W/k,(H-80)/15/1.45),lh=Math.max(1.45,Math.min(2.4,(H-80)/15/fs));
+var m=el.querySelector(".mlines");if(m){m.style.fontSize=fs.toFixed(2)+"px";m.style.setProperty("--plh",lh.toFixed(3))}}
+function msize(){document.querySelectorAll(".mpage[data-r]").forEach(function(e){if(e.dataset.r)psize(e,+e.dataset.p)});var W=Math.min(window.innerWidth-16,620),H=window.innerHeight;
 var fs=Math.min(W*0.0556,(H-90)/15/1.5),lh=Math.max(1.5,Math.min(2.3,(H-90)/15/fs));
 document.documentElement.style.setProperty("--mfs",fs.toFixed(2)+"px");document.documentElement.style.setProperty("--mlh",lh.toFixed(3))}
 window.addEventListener("resize",function(){if(!$("mus").hidden){var p=MCUR;msize();mgo(p,false)}});
@@ -754,7 +757,7 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.5.3",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.6.0",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}
