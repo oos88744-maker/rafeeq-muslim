@@ -213,7 +213,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 <div class="card"><div class="row"><button class="btn o" id="qdl" style="padding:6px 10px">⬇ تحميل السورة للسماع بدون نت</button><span id="qdi" class="mut"></span></div><div id="qer" class="mut"></div></div>
 </div>
 </section>
-<footer id="ftv">الإصدار 2.7.1</footer>
+<footer id="ftv">الإصدار 2.7.2</footer>
 </main>
 <button id="gear" aria-label="الإعدادات">⚙️</button><div id="ubar" hidden></div><div id="pnl" hidden><b>المظهر</b><div class="row" style="margin:8px 0"><button class="btn o" style="padding:6px 10px" data-th="auto">تلقائي</button><button class="btn o" style="padding:6px 10px" data-th="light">فاتح</button><button class="btn o" style="padding:6px 10px" data-th="dark">ليلي</button><button class="btn o" style="padding:6px 10px" data-th="eye">مريح للعين</button><button class="btn o" data-th="black">أسود</button></div><b>حجم الخط</b><div class="row" style="margin-top:8px"><button class="btn o" id="zm">A−</button><span id="zv">100%</span><button class="btn o" id="zp">A+</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><b>عن التطبيق</b><div class="mut" style="margin:6px 0">الإصدار الحالي: <b id="appv"></b></div><button class="btn o" id="uchk" style="padding:6px 10px;width:100%">التحقق من التحديث</button><div id="ustat" class="mut" style="margin-top:6px"></div></div>
 <div id="mus" hidden><div id="mtop"><button class="btn o" id="mclose">✕</button><b id="mtt"></b><button class="btn o" id="mplaypg" aria-label="تلاوة">▶</button><button class="btn o" id="mbms" aria-label="العلامات">🔖</button><button class="btn o" id="mjump">صفحة</button></div><div id="mp"></div><div id="mbot"><button class="btn o" id="mnext">التالية ◀</button><span id="mpgi" class="mut"></span><button class="btn o" id="mprev">▶ السابقة</button></div>
@@ -418,7 +418,7 @@ function juzOf(v){var j=1;for(var i=0;i<30;i++)if(v>=JUZ[i][0]*1000+JUZ[i][1])j=
 function arn(n){return Number(n).toLocaleString("ar-SA")}
 function mload(cb,fail){if(MSH){cb();return}fetch("mushaf.json").then(function(r){return r.json()}).then(function(d){MSH=d;cb()}).catch(function(){fail&&fail()})}
 function mfont(name,file){if(MFL[name])return MFL[name];
-if(NATIVE){MFL[name]=fetch("m2/"+file).then(function(r){if(!r.ok)throw new Error("local "+r.status);return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){ulog("font-local "+file,e);delete MFL[name];return mfontR(name,file)});return MFL[name]}
+if(NATIVE){MFL[name]=fetch("m2/"+file).then(function(r){if(!r.ok)throw new Error("local "+r.status);return r.arrayBuffer()}).then(function(b){return new FontFace(name,b).load()}).then(function(f){document.fonts.add(f);return f}).catch(function(e){delete MFL[name];return mfontR(name,file)});return MFL[name]}
 return mfontR(name,file)}
 function mfontR(name,file){if(MFL["R"+name])return MFL["R"+name];var url="https://rafeeq-muslim.oos88744.workers.dev/m2/"+file;if(!NATIVE)url="m2/"+file;
 var get=window.caches?caches.open("mfonts").then(function(c){return c.match(url).then(function(r){return r||fetch(url).then(function(x){if(!x.ok)throw new Error("font "+x.status);c.put(url,x.clone()).catch(function(){});return x})})}).catch(function(){return fetch(url)}):fetch(url);
@@ -878,10 +878,12 @@ $("zm").onclick=function(){PF.z=Math.max(0.85,Math.round((PF.z-0.1)*100)/100);sv
 $("zp").onclick=function(){PF.z=Math.min(1.5,Math.round((PF.z+0.1)*100)/100);sv("pref",PF);ap()};
 ap();
 /* ===== Version, install counter, updates ===== */
-var APPV="2.7.1",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var APPV="2.7.2",CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 var PLAT=NATIVE?CAP.getPlatform():(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":(/Android/.test(navigator.userAgent)?"android":"web"));
 var PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},UPD=PL.CapacitorUpdater||null;
 if(UPD){try{UPD.notifyAppReady()}catch(e){}}
+(function(){try{var o=ld("ota",null),FS=PL.Filesystem,WV=PL.WebView;if(!NATIVE||!o||!FS||!WV||vcmp(o.v,APPV)<=0)return;
+FS.stat({path:"ota/"+o.v+"/index.html",directory:"DATA"}).then(function(){return WV.setServerBasePath({path:o.p})}).catch(function(){try{localStorage.removeItem("ota")}catch(e){}})}catch(e){}})();
 $("appv").textContent=APPV;$("ftv").textContent="الإصدار "+APPV;
 (function(){if(PLAT=="web"||ld("reg2",0))return;var id=ld("did",null);
 if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12));sv("did",id)}
@@ -905,7 +907,7 @@ var base="https://rafeeq-muslim.oos88744.workers.dev/",dir="ota/"+V.web,F=["inde
 function nx(){if(i>=F.length)return Promise.resolve();var f=F[i++];$("upr").textContent="تحميل "+i+" / "+F.length;
 return FS.downloadFile({url:base+f+"?v="+V.web,path:dir+"/"+f,directory:"DATA",recursive:true}).then(nx)}
 return FS.mkdir({path:dir,directory:"DATA",recursive:true}).catch(function(){}).then(nx).then(function(){return FS.getUri({path:dir,directory:"DATA"})}).then(function(u){var p=u.uri.replace(/^file:\/\//,"");
-return WV.setServerBasePath({path:p}).then(function(){return WV.persistServerBasePath()})})}
+sv("ota",{v:V.web,p:p});return WV.setServerBasePath({path:p}).then(function(){return WV.persistServerBasePath()})})}
 function smallUpd(V){setTimeout(function(){if($("ulater"))$("ulater").onclick=function(){UDIS=V.web;ubar(null)}},0);ubar("<b>تحديث جديد متوفر "+V.web+"</b>"+notes(V)+"<div class='row' style='margin-top:8px'><button class='btn' id='ugo'>تحديث الآن</button><button class='btn o' id='ulater'>لاحقاً</button><span id='upr' class='mut'></span></div>");
 $("ulater").onclick=function(){ubar(null)};
 $("ugo").onclick=function(){if(UBUSY)return;UBUSY=true;$("upr").textContent="جاري التحديث…";

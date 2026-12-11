@@ -1,9 +1,9 @@
 {
-  "web": "2.7.1",
-  "shell": "5",
-  "notes": "خط المصحف صار أكبر وبدون فراغات، وشريط الآية بتصميم جديد، ونوع السورة مكية أو مدنية.",
-  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.7.1.zip",
-  "android_apk": "https://github.com/oos88744-maker/rafeeq-muslim/releases/download/shell-5/rafeeq-muslim.apk",
+  "web": "2.7.2",
+  "shell": "6",
+  "notes": "إصلاح التحديث من داخل التطبيق عشان ينحفظ بشكل دائم.",
+  "web_zip": "https://rafeeq-api.oos88744.workers.dev/z/2.7.2.zip",
+  "android_apk": "https://github.com/oos88744-maker/rafeeq-muslim/releases/download/shell-6/rafeeq-muslim.apk",
   "ios_msg": "نزلت نسخة جديدة من التطبيق، حمّلها من قناة التطبيق.",
   "ios_url": ""
 }
